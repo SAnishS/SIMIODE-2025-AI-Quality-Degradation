@@ -1,0 +1,25 @@
+//Randomly generated Q_i(0)'s with manually variable Q_i(0)'s//
+
+% --- Initial conditions setup (Q0) ---
+
+% 1. Initialize ALL Q0 values randomly
+% Use rand(N, 1) to generate random numbers uniformly distributed between 0 and 1.
+Q0 = rand(N, 1); 
+
+% 2. Manually input specific Q_i(0) values (These will overwrite the random values)
+Q0(1) = 0.276; % Sets Q_1(0) manually
+Q0(6) = 0.790; % Sets Q_6(0) manually
+Q0(N) = 0.150; % Sets the last element Q_N(0) manually
+
+% The rest of the Q0 vector elements remain at their initial randomized values.
+
+[t, Q] = ode45(@(t, Q) ode_system_forN(t, Q, H, C), tspan, Q0);
+
+----------------------------------------------------------------------------------------------
+
+//Fixed Q_i(0)'s (at 0.5) with manually variable Q_i(0)'s//
+
+% Initial conditions, all Q0 are set to 0.5 initially
+Q0 = 0.5 * ones(N, 1); 
+
+% Manually input specific Q_i(0) values with Q0(i) = n; , where n:={0<n<1}
